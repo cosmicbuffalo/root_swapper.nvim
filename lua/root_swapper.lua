@@ -70,6 +70,8 @@ end
 function M.setup(config)
   config = config or {}
   root_indicators = config.root_indicators or default_config.root_indicators
+  -- Roots found with the previous indicators may no longer be right
+  root_cache = {}
 
   if not did_setup then
     setup_autocmd()
