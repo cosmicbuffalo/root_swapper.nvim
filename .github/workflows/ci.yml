@@ -30,3 +30,22 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           version: latest
           args: --display-style=quiet .
+
+  test:
+    name: test (${{ matrix.nvim }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        nvim: [stable, nightly]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Neovim
+        uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: ${{ matrix.nvim }}
+
+      - name: Check root detection
+        run: nvim --clean --headless -l tests/root_swapper.lua

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Calling `setup()` again with different `root_indicators` now takes effect for directories already visited; before, roots found with the old indicators stayed cached until restart
+
 ## [1.0.0] - 2026-12-09
 
 First tagged release.
